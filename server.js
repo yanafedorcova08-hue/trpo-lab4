@@ -1,7 +1,12 @@
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const YAML = require('yamljs');
+const path = require('path');
 const { Pool } = require('pg');
 const app = express();
 app.use(express.json());
+const swaggerDocument = YAML.load(path.join(__dirname, 'openapi.yaml'));
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
